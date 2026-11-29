@@ -1,5 +1,10 @@
 # Jurnal de modificări — Radiestezie
 
+## 2.1.4 — 2026-11-29
+
+- Nou: antet „Ce este / Ce nu este / Ce spun dovezile” la începutul conținutului, în 8 limbi (text static ales prin `html[lang]`; fără JavaScript nou). Nu schimbă nivelul de dovezi: reia, pe scurt, ce afirmă deja aplicația. Traducerile fr/it/es/pt/de/hu: traducere automată, nerevizuită de un vorbitor nativ.
+- Test static nou: `tests/antet.test.mjs`. Verificat: axe-core pe antet (ro/en/hu, 360 și 1366 px, temă luminoasă și întunecată): 0 violări; fără depășire orizontală la 390 px. Antetul este în Nivelul 01 (Introducere).
+
 ## 2.1.3 — 2026-11-19
 
 - La 320 px, în germană, cele două carduri de introducere stăteau pe două coloane `1fr` cu stil în linie, iar un cuvânt lung le lărgea la ~362 px și pagina derula orizontal; coloanele sunt acum `minmax(0, 1fr)`, iar cardurile rup cuvintele prea lungi (constatat de bateria adversarială din 19 noiembrie 2026, verificat înainte/după: 362 → 320 px în germană)
