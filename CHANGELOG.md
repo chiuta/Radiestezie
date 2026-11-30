@@ -1,5 +1,9 @@
 # Jurnal de modificări — Radiestezie
 
+## 2.1.4 — 2026-11-30
+
+fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
+
 ## 2.1.3 — 2026-11-19
 
 - La 320 px, în germană, cele două carduri de introducere stăteau pe două coloane `1fr` cu stil în linie, iar un cuvânt lung le lărgea la ~362 px și pagina derula orizontal; coloanele sunt acum `minmax(0, 1fr)`, iar cardurile rup cuvintele prea lungi (constatat de bateria adversarială din 19 noiembrie 2026, verificat înainte/după: 362 → 320 px în germană)

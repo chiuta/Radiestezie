@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "radiestezie",
   "name": "Radiestezia — Curs în 18 Niveluri",
-  "version": "2.1.3",
-  "updated": "2026-11-22",
+  "version": "2.1.4",
+  "updated": "2026-11-30",
   "description": "Curs offline despre radiestezie în 18 niveluri, cu context internațional, glosar și jurnal de practică. Material educativ: radiestezia nu are validare științifică.",
   "egress": [],
   "permissions": [
@@ -16,8 +16,8 @@
   "storageKeys": [
     "radiestezie.limba"
   ],
-  "sizeBytes": 2207314,
-  "sha256": "9f897ee6cce2ed5de34b6096e75da3bea709e7cdb0ded603d18689090af64f6d",
+  "sizeBytes": 2229194,
+  "sha256": "ac079a0cca508efe7b7688cca5571fa4c52d9b9a0d76671aaeb30fea00c5f9fc",
   "csp": {
     "present": true,
     "directives": {
@@ -69,7 +69,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.1",
+    "version": "1.8.2",
     "modules": [
       "core",
       "store",
