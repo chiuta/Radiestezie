@@ -96,7 +96,7 @@ fff-kit 1.1.4: Touch-Ziele und Mindestschriftgröße; Touch-Ziele und Text korri
 
 ## Lizenz
 
-MIT — siehe die Datei LICENSE.
+Apache-2.0 — siehe die Datei LICENSE.
 
 ## Autor
 

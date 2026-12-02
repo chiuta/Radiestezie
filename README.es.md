@@ -96,7 +96,7 @@ fff-kit 1.1.4: objetivos táctiles y tamaño mínimo de texto; objetivos táctil
 
 ## Licencia
 
-MIT — véase el archivo LICENSE.
+Apache-2.0 — véase el archivo LICENSE.
 
 ## Autor
 

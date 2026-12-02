@@ -110,7 +110,7 @@ fff-kit 1.1.4: ținte tactile și text minim; ținte tactile/text corectate.
 
 ## Licență
 
-MIT — vezi fișierul LICENSE.
+Apache-2.0 — vezi fișierul LICENSE.
 
 ## Autor
 

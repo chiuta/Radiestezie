@@ -106,7 +106,7 @@ fff-kit 1.1.4: touch targets and minimum text size; touch targets and text size 
 
 ## License
 
-MIT — see the LICENSE file.
+Apache-2.0 — see the LICENSE file.
 
 ## Author
 
