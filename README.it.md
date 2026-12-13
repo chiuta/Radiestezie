@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versione:** 2.1.5 · **Ultimo aggiornamento:** 2026-12-13
+**Versione:** 2.2.0 · **Ultimo aggiornamento:** 2026-12-13
 
 **Stato:** stabile; studio descrittivo (nessuna affermazione terapeutica) · **Offline:** completo (nessuna richiesta di rete)
 
@@ -24,6 +24,7 @@ Il testo dichiara fin dall'inizio che la radiestesia è classificata dalla comun
 
 Verificate nel codice e nel browser:
 - Navigazione su 32 sezioni (menu a sinistra, ☰ su mobile), ricerca nell'indice (insensibile ai segni diacritici), avanzamento del percorso, link diretto a ciascuna sezione (`#l5`, `#jurnal` ecc.) e supporto del pulsante Indietro del browser.
+- La ricerca cerca anche nel testo di ogni sezione (non solo nei titoli; minimo 3 caratteri). Scorciatoie da tastiera: `/` porta il cursore nella ricerca, `[` e `]` vanno al livello precedente / successivo (disattivate mentre si scrive in un campo).
 - Test dimostrativo dell'effetto ideomotorio (Livello 1; senza accelerometro, per esempio su desktop, passa automaticamente alla variante con il cursore): l'accelerometro del telefono registra 8 secondi di micro-movimenti della mano e disegna un grafico. Non rileva «energie».
 - Variante senza sensori dello stesso test (Livello 1, «Senza sensore di movimento»): per desktop o telefoni senza accelerometro accessibile, misura 8 secondi di spostamenti involontari del cursore o del dito rispetto al punto di partenza e li disegna nel grafico. Testata nel browser con movimenti simulati; non rileva «energie».
 - Diagrammi SVG animati su richiesta, modalità «lite» (senza diagrammi), aree di tocco più grandi per le caselle da spuntare.

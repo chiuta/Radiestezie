@@ -1,0 +1,25 @@
+// Căutare în text + scurtături de tastatură (v2.2.0). Rulare: PW_ROOT=/cale/package.json node tests/navigare.test.mjs
+import {createRequire} from 'module'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
+const require = createRequire(process.env.PW_ROOT || import.meta.url); const {chromium} = require('playwright');
+const HERE = path.dirname(fileURLToPath(import.meta.url)); const FILE = 'file://' + path.join(HERE, '..', 'index.html');
+let ok = 0, bad = 0; const t = (n, c, x) => { if (c) { ok++; console.log('  ok  ', n); } else { bad++; console.log('  FAIL', n, x ?? ''); } };
+const b = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox']});
+const ctx = await b.newContext({viewport: {width: 1200, height: 900}, locale: 'en-US'});
+const net = []; await ctx.route(/^https?:/, r => { net.push(r.request().url()); r.abort(); });
+const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto(FILE); await p.waitForTimeout(500); await p.selectOption('#langSel', 'en');
+const vis = () => p.evaluate(() => [...document.querySelectorAll('.navlist li[data-id]')].filter(l => !l.classList.contains('filtered-out')).map(l => l.dataset.id));
+await p.keyboard.press('/'); t('«/» focalizează căutarea', await p.evaluate(() => document.activeElement.id) === 'sidebarSearch');
+await p.keyboard.type('pendulum'); await p.waitForTimeout(100);
+const v1 = await vis(); t('căutarea găsește și în text, nu doar în titluri (>3 secțiuni)', v1.length > 3, v1.join(','));
+await p.fill('#sidebarSearch', 'zzqxjvk'); await p.waitForTimeout(100);
+t('fără rezultat: mesaj vizibil cu role=status', (await vis()).length === 0 && await p.isVisible('.sidebar-no-results') && await p.getAttribute('.sidebar-no-results', 'role') === 'status');
+await p.fill('#sidebarSearch', ''); await p.waitForTimeout(100);
+t('golirea căutării readuce lista', (await vis()).length >= 30);
+await p.click('.navlist button[data-target="l3"]'); await p.waitForTimeout(100);
+await p.keyboard.press(']'); t('«]» → nivelul următor', await p.evaluate(() => document.querySelector('.view.active').id) === 'l4');
+await p.keyboard.press('['); await p.keyboard.press('['); t('«[» de două ori → l2', await p.evaluate(() => document.querySelector('.view.active').id) === 'l2');
+await p.click('.navlist button[data-target="jurnal"]'); await p.click('.journal-entry summary'); await p.focus('.journal-entry textarea');
+await p.keyboard.type('[]/'); t('în câmpuri de text scurtăturile nu se declanșează', await p.evaluate(() => document.querySelector('.view.active').id) === 'jurnal');
+t('fără cereri de rețea', net.length === 0, net.join()); t('fără erori JS', errs.length === 0, errs.join());
+await b.close(); console.log(`\n${ok} reușite, ${bad} eșuate`); process.exit(bad ? 1 : 0);

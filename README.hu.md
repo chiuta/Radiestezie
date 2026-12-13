@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió:** 2.1.5 · **Utolsó frissítés:** 2026-12-13
+**Verzió:** 2.2.0 · **Utolsó frissítés:** 2026-12-13
 
 **Állapot:** stabil; leíró tanulmány (terápiás állítások nélkül) · **Offline:** teljes (nincs hálózati kérés)
 
@@ -24,6 +24,7 @@ A szöveg már az elején kimondja, hogy a tudományos közösség a radiesztéz
 
 Kódban és böngészőben ellenőrizve:
 - Navigáció 32 szekción át (bal oldali menü, mobilon ☰), keresés a tartalomjegyzékben (ékezetekre érzéketlen), haladáskövetés, közvetlen hivatkozás minden szekcióra (`#l5`, `#jurnal` stb.) és a böngésző Vissza gombjának támogatása.
+- A keresés az egyes szakaszok szövegében is keres (nem csak a címekben; legalább 3 karakter). Billentyűparancsok: `/` a keresőmezőbe viszi a kurzort, `[` és `]` az előző / következő szintre lép (beviteli mezőben gépelés közben nem aktív).
 - Az ideomotoros hatás bemutató tesztje (1. szint; gyorsulásmérő nélkül, például asztali gépen, automatikusan átvált a kurzoros változatra): a telefon gyorsulásmérője 8 másodpercig rögzíti a kéz mikromozgásait, és grafikont rajzol. Nem észlel „energiákat”.
 - Ugyanennek a tesztnek az érzékelő nélküli változata (1. szint, „Mozgásérzékelő nélkül”): asztali gépekhez vagy olyan telefonokhoz, amelyeken nem érhető el gyorsulásmérő; 8 másodpercig méri a kurzor vagy az ujj akaratlan elmozdulásait a kiindulóponthoz képest, és a grafikonon ábrázolja. Böngészőben szimulált mozgásokkal tesztelve; nem észlel „energiákat”.
 - Kérésre animált SVG-diagramok, „lite” mód (diagramok nélkül), nagyobb érintési célpontok a jelölőnégyzeteknél.

@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune:** 2.1.5 · **Ultima actualizare:** 2026-12-13
+**Versiune:** 2.2.0 · **Ultima actualizare:** 2026-12-13
 
 **Stare:** stabil; studiu descriptiv (fără afirmații terapeutice) · **Offline:** complet (fără cereri de rețea)
 
@@ -24,6 +24,7 @@ Textul spune de la început că radiestezia este clasificată de comunitatea șt
 
 Verificate în cod și în browser:
 - Navigare pe 32 de secțiuni (meniul din stânga, ☰ pe mobil), căutare în cuprins (fără diacritice), progres de parcurgere, link direct către fiecare secțiune (`#l5`, `#jurnal` etc.) și butonul Înapoi al browserului.
+- Căutarea caută și în textul fiecărei secțiuni (nu doar în titluri; minimum 3 caractere). Scurtături de tastatură: `/` mută cursorul în căutare, `[` și `]` merg la nivelul anterior / următor (inactive cât timp scrii într-un câmp).
 - Test demonstrativ al efectului ideomotor (Nivelul 1; fără accelerometru, de exemplu pe desktop, trece automat la varianta cu cursorul): accelerometrul telefonului înregistrează 8 secunde de micro-mișcări ale mâinii și desenează un grafic. Nu detectează „energii”.
 - Variantă fără senzori a aceluiași test (Nivelul 1, „Fără senzor de mișcare”): pentru desktop sau telefoane fără accelerometru accesibil, măsoară 8 secunde de deplasări involuntare ale cursorului sau degetului față de punctul de pornire și le desenează pe grafic. Testată în browser cu mișcări simulate; nu detectează „energii”.
 - Diagrame SVG animate la cerere, mod „lite” (fără diagrame), ținte de atingere mai mari la căsuțele de bifat.

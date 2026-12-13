@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versión:** 2.1.5 · **Última actualización:** 2026-12-13
+**Versión:** 2.2.0 · **Última actualización:** 2026-12-13
 
 **Estado:** estable; estudio descriptivo (sin afirmaciones terapéuticas) · **Sin conexión:** completo (sin peticiones de red)
 
@@ -24,6 +24,7 @@ El texto dice desde el principio que la comunidad científica clasifica la radie
 
 Comprobadas en el código y en el navegador:
 - Navegación por 32 secciones (menú izquierdo, ☰ en móvil), búsqueda en el índice (insensible a los diacríticos), progreso del recorrido, enlace directo a cada sección (`#l5`, `#jurnal`, etc.) y compatibilidad con el botón Atrás del navegador.
+- La búsqueda también examina el texto de cada sección (no solo los títulos; mínimo 3 caracteres). Atajos de teclado: `/` lleva el cursor a la búsqueda, `[` y `]` van al nivel anterior / siguiente (inactivos mientras se escribe en un campo).
 - Prueba demostrativa del efecto ideomotor (Nivel 1; sin acelerómetro, por ejemplo en ordenador, pasa automáticamente a la variante con el cursor): el acelerómetro del teléfono registra 8 segundos de micromovimientos de la mano y dibuja un gráfico. No detecta «energías».
 - Variante sin sensores de la misma prueba (Nivel 1, «Sin sensor de movimiento»): para ordenadores o teléfonos sin acelerómetro accesible, mide 8 segundos de desplazamientos involuntarios del cursor o del dedo respecto al punto de partida y los dibuja en el gráfico. Probada en el navegador con movimientos simulados; no detecta «energías».
 - Diagramas SVG animados bajo demanda, modo «lite» (sin diagramas), áreas táctiles más grandes en las casillas de verificación.

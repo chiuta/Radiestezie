@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Português** · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versão:** 2.1.5 · **Última atualização:** 2026-12-13
+**Versão:** 2.2.0 · **Última atualização:** 2026-12-13
 
 **Estado:** estável; estudo descritivo (sem alegações terapêuticas) · **Offline:** completo (sem pedidos de rede)
 
@@ -24,6 +24,7 @@ O texto afirma desde o início que a comunidade científica classifica a radiest
 
 Verificadas no código e no navegador:
 - Navegação por 32 secções (menu à esquerda, ☰ no telemóvel), pesquisa no índice (insensível a diacríticos), progresso do percurso, ligação direta para cada secção (`#l5`, `#jurnal`, etc.) e suporte do botão Recuar do navegador.
+- A pesquisa também procura no texto de cada secção (não só nos títulos; mínimo 3 caracteres). Atalhos de teclado: `/` leva o cursor à pesquisa, `[` e `]` vão para o nível anterior / seguinte (inativos enquanto se escreve num campo).
 - Teste demonstrativo do efeito ideomotor (Nível 1; sem acelerómetro, por exemplo no computador, passa automaticamente para a variante com o cursor): o acelerómetro do telemóvel regista 8 segundos de micromovimentos da mão e desenha um gráfico. Não deteta «energias».
 - Variante sem sensores do mesmo teste (Nível 1, «Sem sensor de movimento»): para computadores ou telemóveis sem acelerómetro acessível, mede 8 segundos de deslocações involuntárias do cursor ou do dedo em relação ao ponto de partida e desenha-as no gráfico. Testada no navegador com movimentos simulados; não deteta «energias».
 - Diagramas SVG animados a pedido, modo «lite» (sem diagramas), áreas de toque maiores nas caixas de verificação.

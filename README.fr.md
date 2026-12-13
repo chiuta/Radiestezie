@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version :** 2.1.5 · **Dernière mise à jour :** 2026-12-13
+**Version :** 2.2.0 · **Dernière mise à jour :** 2026-12-13
 
 **Statut :** stable ; étude descriptive (aucune allégation thérapeutique) · **Hors ligne :** complet (aucune requête réseau)
 
@@ -24,6 +24,7 @@ Le texte indique dès le départ que la radiesthésie est classée par la commun
 
 Vérifiées dans le code et dans le navigateur :
 - Navigation sur 32 sections (menu de gauche, ☰ sur mobile), recherche dans la table des matières (insensible aux diacritiques), suivi de la progression, lien direct vers chaque section (`#l5`, `#jurnal`, etc.) et prise en charge du bouton Précédent du navigateur.
+- La recherche porte aussi sur le texte de chaque section (pas seulement les titres ; 3 caractères minimum). Raccourcis clavier : `/` place le curseur dans la recherche, `[` et `]` passent au niveau précédent / suivant (inactifs pendant la saisie dans un champ).
 - Test de démonstration de l'effet idéomoteur (Niveau 1 ; sans accéléromètre, par exemple sur ordinateur, il bascule automatiquement vers la variante au curseur) : l'accéléromètre du téléphone enregistre 8 secondes de micro-mouvements de la main et trace un graphique. Il ne détecte pas d'« énergies ».
 - Variante sans capteur du même test (Niveau 1, « Sans capteur de mouvement ») : pour les ordinateurs ou téléphones sans accéléromètre accessible, elle mesure 8 secondes de déplacements involontaires du curseur ou du doigt par rapport au point de départ et les trace sur le graphique. Testée dans le navigateur avec des mouvements simulés ; elle ne détecte pas d'« énergies ».
 - Diagrammes SVG animés à la demande, mode « lite » (sans diagrammes), cibles tactiles plus grandes pour les cases à cocher.

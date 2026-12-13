@@ -1,5 +1,11 @@
 # Jurnal de modificări — Radiestezie
 
+## 2.2.0 — 2026-12-13
+
+- Căutarea din cuprins caută acum și în textul secțiunilor (minimum 3 caractere; textul normalizat se memorează pe secțiune și limbă); mesajul „Niciun rezultat” este anunțat de cititoarele de ecran (`role="status"`).
+- Scurtături de tastatură: `/` → căutare, `[` / `]` → nivelul anterior / următor (nu se declanșează în câmpuri de text).
+- Teste noi: `tests/i18n.test.mjs` (paritate 8 limbi pentru cheile scurte și 7 pentru cele lungi) și `tests/navigare.test.mjs`.
+
 ## 2.1.5 — 2026-12-13
 
 SEO: adresă canonică pe domeniul propriu, Open Graph și Twitter complete, JSON-LD, robots.txt și sitemap.xml; descrierea paginii adusă la 110–160 de caractere unde era cazul.

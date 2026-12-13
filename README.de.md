@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md)
 
-**Version:** 2.1.5 · **Zuletzt aktualisiert:** 2026-12-13
+**Version:** 2.2.0 · **Zuletzt aktualisiert:** 2026-12-13
 
 **Status:** stabil; deskriptive Studie (keine therapeutischen Behauptungen) · **Offline:** vollständig (keine Netzwerkanfragen)
 
@@ -24,6 +24,7 @@ Der Text sagt von Anfang an, dass die Radiästhesie von der wissenschaftlichen G
 
 Im Code und im Browser geprüft:
 - Navigation über 32 Abschnitte (Menü links, ☰ auf Mobilgeräten), Suche im Inhaltsverzeichnis (unabhängig von diakritischen Zeichen), Fortschrittsanzeige, direkter Link zu jedem Abschnitt (`#l5`, `#jurnal` usw.) und Unterstützung der Zurück-Schaltfläche des Browsers.
+- Die Suche durchsucht auch den Text jedes Abschnitts (nicht nur die Titel; mindestens 3 Zeichen). Tastenkürzel: `/` setzt den Cursor in die Suche, `[` und `]` wechseln zur vorherigen / nächsten Stufe (inaktiv, solange in ein Feld getippt wird).
 - Demonstrationstest des ideomotorischen Effekts (Stufe 1; ohne Beschleunigungssensor, zum Beispiel am Desktop, wechselt er automatisch zur Cursor-Variante): Der Beschleunigungssensor des Telefons zeichnet 8 Sekunden Mikrobewegungen der Hand auf und erstellt ein Diagramm. Er erkennt keine „Energien“.
 - Sensorfreie Variante desselben Tests (Stufe 1, „Ohne Bewegungssensor“): für Desktops oder Telefone ohne zugänglichen Beschleunigungssensor; sie misst 8 Sekunden unwillkürlicher Bewegungen von Cursor oder Finger relativ zum Ausgangspunkt und stellt sie im Diagramm dar. Im Browser mit simulierten Bewegungen getestet; sie erkennt keine „Energien“.
 - Auf Anfrage animierte SVG-Diagramme, „Lite“-Modus (ohne Diagramme), größere Tippflächen bei den Kontrollkästchen.

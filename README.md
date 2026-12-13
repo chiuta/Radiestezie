@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 2.1.5 · **Last updated:** 2026-12-13
+**Version:** 2.2.0 · **Last updated:** 2026-12-13
 
 **Status:** stable; descriptive study (no therapeutic claims) · **Offline:** complete (no network requests)
 
@@ -24,6 +24,7 @@ The text states from the outset that dowsing is classified by the scientific com
 
 Verified in code and in the browser:
 - Navigation across 32 sections (left-hand menu, ☰ on mobile), search in the table of contents (diacritics-insensitive), progress tracking, a direct link to each section (`#l5`, `#jurnal`, etc.) and support for the browser's Back button.
+- Search also looks inside the text of every section (not only titles; 3+ characters). Keyboard shortcuts: `/` focuses the search, `[` and `]` go to the previous / next level (inactive while typing in a field).
 - Demonstration test of the ideomotor effect (Level 1; without an accelerometer, for example on desktop, it switches automatically to the cursor variant): the phone's accelerometer records 8 seconds of hand micro-movements and draws a graph. It does not detect "energies".
 - Sensor-free variant of the same test (Level 1, "Without motion sensor"): for desktops or phones without an accessible accelerometer, it measures 8 seconds of involuntary movements of the cursor or finger relative to the starting point and plots them on the graph. Tested in the browser with simulated movements; it does not detect "energies".
 - SVG diagrams animated on request, a "lite" mode (without diagrams), larger touch targets for the checkboxes.
