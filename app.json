@@ -16,8 +16,8 @@
   "storageKeys": [
     "radiestezie.limba"
   ],
-  "sizeBytes": 2260082,
-  "sha256": "897886527e91f7efbb01ab38f57a7470e62c38003bd389f822f393bf7b4074cc",
+  "sizeBytes": 2261699,
+  "sha256": "491be8d973061dffc1a0912f568116a1fb252b8464b608e4889c8eeac9eb3e39",
   "csp": {
     "present": true,
     "directives": {
@@ -92,9 +92,9 @@
   "selfSerializing": false,
   "quality": {
     "scores": {
-      "perf": 25,
+      "perf": 49,
       "a11y": 100,
-      "bp": 0,
+      "bp": 100,
       "seo": 92
     },
     "date": "2026-12-18",
