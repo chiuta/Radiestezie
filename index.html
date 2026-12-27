@@ -7219,7 +7219,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 </script>
 <meta name="application-version" content="2.2.1">
 <meta name="last-updated" content="2026-12-27">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-UmwLKpXR/vgKfWOPrprsNj98nRuGyLhmgIv5gF7W2n4=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-IgWQ3OLn/+yUezM3vgCfAhKiGkkzpSpv2gmYptyf/kk=' 'sha256-8tLMuC3LWeYlhK2jmgBD0edpRk8/pJMmE2eEqwrrc2U=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self' data:; base-uri 'none'; form-action 'none'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-UmwLKpXR/vgKfWOPrprsNj98nRuGyLhmgIv5gF7W2n4=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-kljzbWTvpiwsYPTNAetjqtUiYnZRv1nT1Ttlk1ezowk=' 'sha256-8tLMuC3LWeYlhK2jmgBD0edpRk8/pJMmE2eEqwrrc2U=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self' data:; base-uri 'none'; form-action 'none'; worker-src 'self'; upgrade-insecure-requests">
 <meta name="description" content="Curs offline de radiestezie în 18 niveluri, cu context internațional, glosar și jurnal de practică. Material educativ: radiestezia nu are validare științifică.">
 <link rel="canonical" href="https://radiestezie.chiuta.ro/">
 <meta property="og:url" content="https://radiestezie.chiuta.ro/">
@@ -11351,7 +11351,7 @@ document.getElementById("clearJournal").addEventListener("click", function(){
   ffAsk(T("Golești toate notițele din jurnal? Acțiunea nu poate fi anulată — descarcă mai întâi jurnalul, dacă vrei să-l păstrezi.")).then(function(ok){
     if (!ok){ return; }
     var textareas = document.querySelectorAll("#journalEntries textarea");
-    for (var i=0;i<textareas.length;i++){ textareas[i].value = ""; }
+    for (var i=0;i<textareas.length;i++){ textareas[i].value = ""; textareas[i].dispatchEvent(new Event("input", {bubbles:true})); }
   });
 });
 
@@ -11360,7 +11360,8 @@ document.getElementById("clearJournal").addEventListener("click", function(){
   var toggle = document.getElementById("toggleKeep"), note = document.getElementById("keepNote");
   if (!toggle){ return; }
   var FLAG = "radiestezie.pastrare", DATA = "radiestezie.date.v1";
-  var on = false, timer = null;
+  var on = false, timer = null, restoring = false;
+  var dj = {}, dc = {}; /* niveluri și bife modificate în această filă, încă nesalvate */
   function lsGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
   function lsSet(k, v){ try { window.localStorage.setItem(k, v); return true; } catch(e){ return false; } }
   function lsDel(k){ try { window.localStorage.removeItem(k); } catch(e){} }
@@ -11377,8 +11378,45 @@ document.getElementById("clearJournal").addEventListener("click", function(){
     for (var k=0;k<cbs.length;k++){ if (cbs[k].checked && cbs[k].id){ c.push(cbs[k].id); } }
     return {j:j, c:c};
   }
-  function save(){ if (on && !lsSet(DATA, JSON.stringify(collect()))){ toggle.checked = false; on = false; setNote(false); } }
+  function stored(){
+    var d = null;
+    try { d = JSON.parse(lsGet(DATA) || "null"); } catch(e){ d = null; }
+    if (!d || typeof d !== "object"){ d = {}; }
+    return {j: d.j && typeof d.j === "object" ? d.j : {}, c: Array.isArray(d.c) ? d.c : []};
+  }
+  function write(data){
+    if (!lsSet(DATA, JSON.stringify(data))){ toggle.checked = false; on = false; setNote(false); return; }
+    dj = {}; dc = {};
+  }
+  /* scrie peste copia salvată numai intrările modificate aici, ca o filă veche să nu șteargă ce s-a scris în alta */
+  function save(){
+    clearTimeout(timer);
+    if (!on || (!Object.keys(dj).length && !Object.keys(dc).length)){ return; }
+    var d = stored(), now = collect(), k, at;
+    for (k in dj){ if (now.j[k]){ d.j[k] = now.j[k]; } else { delete d.j[k]; } }
+    for (k in dc){
+      at = d.c.indexOf(k);
+      if (now.c.indexOf(k) < 0){ if (at >= 0){ d.c.splice(at, 1); } }
+      else if (at < 0){ d.c.push(k); }
+    }
+    write(d);
+  }
   function later(){ if (!on){ return; } clearTimeout(timer); timer = setTimeout(save, 400); }
+  function setBox(cb, v){
+    cb.checked = v; restoring = true; cb.dispatchEvent(new Event("change", {bubbles:true})); restoring = false;
+  }
+  /* modificări venite din altă filă */
+  function sync(){
+    var d = stored(), tas = document.querySelectorAll("#journalEntries textarea"), cbs = document.querySelectorAll('.checklist input[type="checkbox"]');
+    for (var i=0;i<tas.length;i++){
+      var lv = tas[i].getAttribute("data-level"), v = typeof d.j[lv] === "string" ? d.j[lv] : "";
+      if (!dj[lv] && tas[i].value !== v){ tas[i].value = v; }
+    }
+    for (var k=0;k<cbs.length;k++){
+      var want = d.c.indexOf(cbs[k].id) >= 0;
+      if (cbs[k].id && !dc[cbs[k].id] && cbs[k].checked !== want){ setBox(cbs[k], want); }
+    }
+  }
   function restore(){
     var raw = lsGet(DATA), d = null;
     try { d = raw ? JSON.parse(raw) : null; } catch(e){ d = null; }
@@ -11386,12 +11424,12 @@ document.getElementById("clearJournal").addEventListener("click", function(){
     var tas = document.querySelectorAll("#journalEntries textarea");
     for (var i=0;i<tas.length;i++){
       var v = d.j && d.j[tas[i].getAttribute("data-level")];
-      if (typeof v === "string" && !tas[i].value){ tas[i].value = v.slice(0, 20000); }
+      if (typeof v === "string" && !tas[i].value){ tas[i].value = v; }
     }
     if (Array.isArray(d.c)){
       for (var k=0;k<d.c.length;k++){
         var cb = typeof d.c[k] === "string" ? document.getElementById(d.c[k]) : null;
-        if (cb && cb.type === "checkbox"){ cb.checked = true; cb.dispatchEvent(new Event("change", {bubbles:true})); }
+        if (cb && cb.type === "checkbox"){ setBox(cb, true); }
       }
     }
   }
@@ -11399,16 +11437,19 @@ document.getElementById("clearJournal").addEventListener("click", function(){
   toggle.addEventListener("change", function(){
     if (toggle.checked){
       if (!lsSet(FLAG, "1")){ toggle.checked = false; return; }
-      on = true; setNote(true); save();
+      on = true; setNote(true); write(collect());
     } else {
-      on = false; lsDel(FLAG); lsDel(DATA); setNote(false);
+      on = false; dj = {}; dc = {}; lsDel(FLAG); lsDel(DATA); setNote(false);
     }
   });
-  document.addEventListener("input", function(e){ if (e.target && e.target.matches && e.target.matches("#journalEntries textarea")){ later(); } });
-  document.addEventListener("change", function(e){ if (e.target && e.target.matches && e.target.matches('.checklist input[type="checkbox"]')){ later(); } });
-  var clr = document.getElementById("clearJournal");
-  if (clr){ clr.addEventListener("click", function(){ setTimeout(save, 0); }); }
-  window.addEventListener("beforeunload", function(){ if (on){ save(); } });
+  document.addEventListener("input", function(e){ if (e.target && e.target.matches && e.target.matches("#journalEntries textarea")){ dj[e.target.getAttribute("data-level")] = true; later(); } });
+  document.addEventListener("change", function(e){ if (!restoring && e.target && e.target.matches && e.target.matches('.checklist input[type="checkbox"]') && e.target.id){ dc[e.target.id] = true; later(); } });
+  window.addEventListener("beforeunload", save);
+  window.addEventListener("pagehide", save);
+  window.addEventListener("storage", function(e){
+    if (e.key === FLAG && e.newValue !== "1"){ on = false; dj = {}; dc = {}; toggle.checked = false; setNote(false); }
+    else if (e.key === DATA && on && e.newValue !== null){ sync(); }
+  });
 })();
 
 (function(){

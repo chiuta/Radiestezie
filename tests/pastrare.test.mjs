@@ -1,0 +1,22 @@
+// Păstrarea jurnalului: file concurente și notițe lungi. Rulare: node tests/pastrare.test.mjs
+import {createRequire} from 'module'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
+const require = createRequire(process.env.PW_ROOT || import.meta.url); const {chromium} = require('playwright');
+const FILE = 'file://' + path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'index.html');
+let bad = 0; const t = (n, c, x) => { if (c) console.log('  ok  ', n); else { bad++; console.log('  FAIL', n, x ?? ''); } };
+const b = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox']});
+const ctx = await b.newContext(); const errs = [];
+await ctx.route(/^https?:/, r => r.abort());
+const open = async () => { const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(FILE); await p.waitForTimeout(500); return p; };
+const type = (p, i, v) => p.evaluate(([i, v]) => { const a = document.querySelectorAll('#journalEntries textarea')[i]; a.value = v; a.dispatchEvent(new Event('input', {bubbles: true})); }, [i, v]);
+const val = (p, i) => p.evaluate(i => document.querySelectorAll('#journalEntries textarea')[i].value, i);
+const a = await open();
+await a.evaluate(() => { const c = document.getElementById('toggleKeep'); c.checked = true; c.dispatchEvent(new Event('change', {bubbles: true})); });
+const old = await open();
+await type(a, 0, 'x'.repeat(25000)); await a.waitForTimeout(800);
+t('fila veche preia notița nouă', (await val(old, 0)).length === 25000);
+await type(old, 1, 'din fila veche'); await old.close({runBeforeUnload: true}); await a.waitForTimeout(800);
+await a.reload(); await a.waitForTimeout(500);
+t('25.000 de caractere după reîncărcare', (await val(a, 0)).length === 25000, (await val(a, 0)).length);
+t('notița din fila închisă păstrată', await val(a, 1) === 'din fila veche', await val(a, 1));
+t('fără erori', !errs.length, errs);
+await b.close(); process.exit(bad ? 1 : 0);
